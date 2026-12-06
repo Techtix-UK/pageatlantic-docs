@@ -3,8 +3,12 @@
 ## How updates work
 
 PageAtlantic updates are ZIP packages signed with an Ed25519 key. A site verifies the
-package's SHA-256 checksum and signature using the public key in `UPDATE_PUBLIC_KEY` before
-changing anything.
+package's SHA-256 checksum and signature against the PageAtlantic keys built into
+`config/updates.php` (plus `UPDATE_PUBLIC_KEY`, if set) before changing anything.
+
+**Manual updates:** official packages (1.2.0 and later) carry their signature inside the ZIP
+(in the archive comment), so on **Updates → Install a signed package manually** you only upload
+the ZIP. Older packages still need their separate `.sig` file.
 
 Workflow (**Updates** page, or automatically when an update service is configured):
 
@@ -52,12 +56,17 @@ cd assets-src && npm ci && npm run build && cd ..
 # bump 'version' in config/app.php, then:
 php scripts/console.php release:keygen ~/keys          # once; keep the secret key offline
 php scripts/console.php release:build dist             # composer install --no-dev into a clean copy
-php scripts/console.php release:sign dist/pageatlantic-1.1.0.zip ~/keys/pageatlantic-release.secret
+php scripts/console.php release:sign dist/pageatlantic-1.2.0.zip ~/PageAtlantic-Signing/release-key-1.secret release-key-1
 php scripts/console.php release:verify dist/pageatlantic-1.1.0.zip dist/pageatlantic-1.1.0.zip.sig <public-key>
 ```
 
-`release:sign` writes `<zip>.sig` (for manual installs) and `<zip>.json` (metadata for the update
-endpoint; fill in `package_url` and the changelog).
+`release:sign` first embeds the signature in the ZIP (signing the package with an empty archive
+comment, so the ZIP stays valid for every tool), then writes `<zip>.sig` over the final file (for
+sites older than 1.2.0) and `<zip>.json`. Sign before uploading the package to the Release
+Manager, because embedding changes the file's checksum.
+
+Themes are not part of core updates. To update a theme, upload its ZIP under **Appearance →
+Themes** with **Overwrite the installed theme** ticked.
 
 ## Recovering from a failed update
 
