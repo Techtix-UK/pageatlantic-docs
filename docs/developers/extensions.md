@@ -1,7 +1,10 @@
 # Extensions and hooks
 
-PageAtlantic 1.0 supports **trusted** extensions: PHP code you review and enable explicitly.
-There is no marketplace or browser upload for extensions.
+Since 1.4.0 the recommended way to add code is a **plugin**, installed and activated from the
+dashboard: see [plugins.md](plugins.md). Plugins use the same hooks listed below.
+
+Extensions are the older mechanism: trusted PHP code you enable explicitly in a config file,
+always loaded, with no dashboard controls.
 
 ```text
 extensions/my-extension/extension.php
@@ -35,6 +38,11 @@ Hooks::on('page.*', function (string $event, ...$args) { /* wildcard */ });
 | `app.booted` | App |
 | `routes.register` | Router (add admin routes before the catch-all public route) |
 | `blocks.register` | BlockRegistry |
+| `content_type.updated`, `content_type.deleted` | content type key |
+| `plugin.activated`, `plugin.deactivated`, `plugin.installed`, `plugin.deleted` | plugin slug |
+
+Entries of custom content types fire the `post.*` events; check `$row['content_type']`
+(`'post'` for blog posts).
 
 ## Filters
 
@@ -57,6 +65,8 @@ Hooks::filter('theme.head', fn (string $html, array $ctx) => $html . '<meta name
 | `scheduler.tasks` | scheduled tasks |
 | `page.starters`, `page.starter_document` | page starting layouts |
 | `i18n.translate` | interface strings |
+| `content_types.register` | content types defined in code (slug => definition) |
+| `admin.head`, `admin.footer` | markup added to every dashboard page |
 
 ## Adding administration routes
 

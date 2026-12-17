@@ -144,6 +144,10 @@ re-encrypts stored secrets with it, deletes sessions, sign-in tokens, reset toke
 records, removes form submissions unless asked to keep them, **pauses outgoing email**, sets
 **noindex**, disables cron-triggered tasks and writes a new installation ID.
 
+### `plugins:list`, `plugins:activate --slug=NAME`, `plugins:deactivate --slug=NAME`, `plugins:safe-mode [--on|--off]`
+Plugin commands run without loading any plugin, so they work even when a plugin breaks the
+website. Safe mode stops all plugins loading without changing which are active.
+
 ## Installation manifest
 
 `.pageatlantic-installation.json` in the installation root (never inside a public directory

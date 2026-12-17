@@ -65,8 +65,10 @@ comment, so the ZIP stays valid for every tool), then writes `<zip>.sig` over th
 sites older than 1.2.0) and `<zip>.json`. Sign before uploading the package to the Release
 Manager, because embedding changes the file's checksum.
 
-Themes are not part of core updates. To update a theme, upload its ZIP under **Appearance →
-Themes** with **Overwrite the installed theme** ticked.
+Themes and plugins are not part of core updates. To update a theme, go to **Appearance →
+Themes**, click **Add a theme**, choose its ZIP and tick **Overwrite the installed theme**. To
+update a plugin, go to **Plugins**, click **Add a plugin**, choose its ZIP and tick **Replace the
+installed copy**.
 
 ## Recovering from a failed update
 

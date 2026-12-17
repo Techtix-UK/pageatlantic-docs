@@ -33,7 +33,10 @@ features:
   - icon: 🛠️
     title: Made for hosting providers
     details: PageAtlantic Manager adds one-click install, automatic updates, backups, cloning and health checks to DirectAdmin.
+  - icon: 🗂️
+    title: Your own content types
+    details: Add services, team members, projects or events, each with its own pages, list, fields and search entries, next to pages and posts.
   - icon: 🧩
-    title: Extensible
-    details: Themes, custom blocks and extensions with a documented API, plus a command line for automation.
+    title: Plugins and themes
+    details: Install plugins and themes from the dashboard. Plugins add blocks, screens, content types and more through a documented API, with safe mode if one misbehaves.
 ---

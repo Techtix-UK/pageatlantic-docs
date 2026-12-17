@@ -9,10 +9,15 @@ at scale.
 
 - **Pages and posts** with a block-based visual builder, reusable sections, revisions,
   scheduled publishing and SEO fields.
-- **Forms** with spam protection and email notifications.
+- **Content types** for your own kinds of content (services, team, projects, events), each
+  with its own addresses, list page and fields. See [Content types](./content-types).
+- **Plugins** that add blocks, dashboard screens, content types and more, installed from the
+  dashboard. See [Plugins](/developers/plugins).
+- **Forms** with spam protection and email notifications in your own branding.
 - **Media library** with automatic image optimisation.
 - **Users, roles and permissions**, two-factor authentication and an audit log.
-- **Themes and extensions** for developers, plus a command-line interface.
+- **SEO tools**: sitemap, redirects, structured data, robots.txt and llms.txt.
+- **Themes and plugins** for developers, plus a command-line interface.
 - **Signed updates**: every release is signed offline and verified by your site before it
   is applied, with an automatic backup first.
 

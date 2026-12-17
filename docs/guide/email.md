@@ -14,6 +14,22 @@ Configure under **Settings → Email**:
 | Sender email | An address on your own domain (required for deliverability) |
 | Reply-to | Optional |
 
+## Email design
+
+Form notifications, replies to visitors, password resets and invitations use your branding.
+Under **Settings → Email → Email design**:
+
+- **Logo**: shown at the top of every email; without one, the website name is shown. By default
+  the website logo (Settings → General) is used. Email apps such as Gmail and Outlook do not
+  display SVG or WebP images, so if your logo is in one of those formats, upload a PNG or JPG
+  (about 400 px wide) as the **email logo**.
+- **Colours**: use the website's colours from Appearance → Global styles, or choose an accent
+  (top bar and links), button, button text and background colour for emails only.
+
+Use **Preview** to see the design with your current settings before sending anything.
+
+## Testing
+
 Use **Send test email** to confirm delivery. Failures are logged to `storage/logs/mail-*.log`
 without credentials.
 

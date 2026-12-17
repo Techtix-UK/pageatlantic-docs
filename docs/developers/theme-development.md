@@ -9,7 +9,8 @@ themes/my-theme/
 ├── screenshot.png        1200×750 preview (optional)
 ├── functions.php         runs on every request (hooks, blocks)
 ├── header.php / footer.php
-├── templates/            page.php, home.php, post.php, archive.php, search.php, 404.php, landing.php …
+├── templates/            page.php, home.php, post.php, archive.php, search.php, 404.php, landing.php,
+│                         entry.php (content type items; see content-types.md) …
 ├── partials/             optional fragments for $theme->partial('name')
 └── assets/{css,js,images}
 ```
@@ -88,8 +89,8 @@ Global Styles (`--pa-primary`, `--pa-accent`, `--pa-font-heading`, `--pa-radius`
 
 ## Security
 
-Themes are PHP and run with full privileges. Installing a theme ZIP requires the
-*themes.install* permission and an explicit trust confirmation. There is deliberately no
+Themes are PHP and run with full privileges. Installing a theme ZIP (Appearance → Themes →
+**Add a theme**) requires the *themes.install* permission and an explicit trust confirmation. There is deliberately no
 in-browser PHP editor.
 
 ## Packaging

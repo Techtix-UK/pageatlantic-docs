@@ -33,6 +33,7 @@ export default defineConfig({
             { text: 'Installation', link: '/guide/installation' },
             { text: 'Configuration', link: '/guide/configuration' },
             { text: 'Going to production', link: '/guide/production' },
+            { text: "What's new", link: '/guide/whats-new' },
           ],
         },
         {
@@ -51,7 +52,11 @@ export default defineConfig({
           items: [
             { text: 'Users & permissions', link: '/guide/permissions' },
             { text: 'Branding', link: '/guide/branding' },
+            { text: 'Content types', link: '/guide/content-types' },
             { text: 'Custom fields', link: '/guide/custom-fields' },
+            { text: 'Plugins', link: '/developers/plugins' },
+            { text: 'SEO, sitemap & crawlers', link: '/guide/seo' },
+            { text: 'Moving content between sites', link: '/guide/import-export' },
             { text: 'Backups', link: '/guide/backups' },
             { text: 'Updates', link: '/guide/updates' },
             { text: 'Migrating from WordPress', link: '/guide/wordpress-migration' },
@@ -91,7 +96,8 @@ export default defineConfig({
           items: [
             { text: 'Theme development', link: '/developers/theme-development' },
             { text: 'Block development', link: '/developers/block-development' },
-            { text: 'Extensions', link: '/developers/extensions' },
+            { text: 'Plugins', link: '/developers/plugins' },
+            { text: 'Hooks & extensions', link: '/developers/extensions' },
             { text: 'Command line', link: '/developers/manager-cli' },
             { text: 'Testing', link: '/developers/testing' },
           ],
